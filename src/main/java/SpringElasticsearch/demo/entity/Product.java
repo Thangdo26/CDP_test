@@ -1,0 +1,25 @@
+package SpringElasticsearch.demo.entity;
+
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+import org.springframework.data.elasticsearch.annotations.Document;
+
+import java.util.Iterator;
+
+@AllArgsConstructor
+@NoArgsConstructor
+@Data
+@Document(indexName = "products")
+public class Product implements Iterable<Product> {
+    private  int id;
+    private String name;
+    private  String description;
+    private  int quantity;
+    private double price;
+
+    @Override
+    public Iterator<Product> iterator() {
+        return null;
+    }
+}
